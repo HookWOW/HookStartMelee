@@ -114,10 +114,19 @@ end)
 ---Toggle macro support
 SLASH_HOOKSTARTMELEE1 = "/hsm"
 ---@diagnostic disable-next-line: duplicate-set-field
-SlashCmdList["HOOKSTARTMELEE"] = function()
+SlashCmdList["HOOKSTARTMELEE"] = function(message)
+    if strlower(message) == "list" then
+        local spell_names = {}
+        for index, spell_id in ipairs(class_spells) do
+            spell_names[index] = GetSpellInfo(spell_id)
+        end
+        print(pretty_addon_name .. " Supported abilities: " .. table.concat(spell_names, ", "))
+        return
+    end
+
     HookStartMelee_Config = not HookStartMelee_Config
     local state = HookStartMelee_Config and "|cFF00FF00ON|r" or "|cFFFF0000OFF|r"
     print(pretty_addon_name, "Macro support:", state)
 end
 
-print(pretty_addon_name, "loaded. Use [ |cFFFFD100/hsm|r ] to toggle macro support.")
+print(pretty_addon_name, "loaded. Use [ |cFFFFD100/hsm|r ] to toggle macro support or [ |cFFFFD100/hsm list|r ] to list abilities.")
