@@ -1,0 +1,9 @@
+## Interface: 11200
+## Title: |cffffffffHook:|r StartMelee
+## Notes: Enables auto melee on combat start for all melee classes.
+## Author: Hook
+## Version: 1.0
+## SavedVariables: HookStartMelee_Config
+
+# CORE
+ClassicAPI\Core.lua
