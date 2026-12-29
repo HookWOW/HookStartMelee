@@ -2,6 +2,8 @@
 
 Hook: StartMelee is a World of Warcraft 1.12.1 addon that starts auto-attack when you use a recognized melee ability.
 
+> **WARNING: Do not rename the addon folder to `HookStartMelee_ClassicAPI`.** ClassicAPI automatically reads the addon's TOC file; no special folder name is needed. If the downloaded folder ends in `-master` or a branch name, remove that suffix so the folder is named `HookStartMelee`.
+
 ## Features
 
 - Recognizes selected melee abilities for `Warriors`, `Rogues`, `Paladins`, `Shamans`, `Druids`, and `Hunters`.
@@ -56,7 +58,8 @@ To use the addon with other client languages, install the [ClassicAPI DLL](https
 Use an action-bar button containing a recognized ability to start auto-attack.
 Macro recognition checks whether a macro's text contains a recognized ability name. It does not evaluate macro conditions or determine which branch will run.
 
-Type `/hsm` to toggle macro recognition.
+Type `/hsm` to show the command help.
+Type `/hsm macro` to toggle macro recognition.
 Type `/hsm list` to print the recognized abilities for your class in your client's language.
 
 ## Limitations

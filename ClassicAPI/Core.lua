@@ -122,11 +122,15 @@ SlashCmdList["HOOKSTARTMELEE"] = function(message)
         end
         print(pretty_addon_name .. " Supported abilities: " .. table.concat(spell_names, ", "))
         return
+    elseif strlower(message) == "macro" then
+        HookStartMelee_Config = not HookStartMelee_Config
+        local state = HookStartMelee_Config and "|cFF00FF00ON|r" or "|cFFFF0000OFF|r"
+        print(pretty_addon_name .. " Macro support: " .. state)
+        return
     end
 
-    HookStartMelee_Config = not HookStartMelee_Config
-    local state = HookStartMelee_Config and "|cFF00FF00ON|r" or "|cFFFF0000OFF|r"
-    print(pretty_addon_name, "Macro support:", state)
+    print(pretty_addon_name .. " /hsm macro - Toggle macro recognition.")
+    print(pretty_addon_name .. " /hsm list - List recognized abilities.")
 end
 
-print(pretty_addon_name, "loaded. Use [ |cFFFFD100/hsm|r ] to toggle macro support or [ |cFFFFD100/hsm list|r ] to list abilities.")
+print(pretty_addon_name .. " loaded. Type /hsm for help.")

@@ -127,11 +127,15 @@ SlashCmdList["HOOKSTARTMELEE"] = function(message)
         local available_spells = class_spells_by_locale[locale] or class_spells_by_locale[FALLBACK]
         DEFAULT_CHAT_FRAME:AddMessage(pretty_addon_name .. " Supported abilities: " .. table.concat(available_spells, ", "))
         return
+    elseif strlower(message) == "macro" then
+        HookStartMelee_Config = not HookStartMelee_Config
+        local state = HookStartMelee_Config and "|cFF00FF00ON|r" or "|cFFFF0000OFF|r"
+        DEFAULT_CHAT_FRAME:AddMessage(pretty_addon_name .. " Macro support: " .. state)
+        return
     end
 
-    HookStartMelee_Config = not HookStartMelee_Config
-    local state = HookStartMelee_Config and "|cFF00FF00ON|r" or "|cFFFF0000OFF|r"
-    DEFAULT_CHAT_FRAME:AddMessage(pretty_addon_name .. " Macro support: " .. state)
+    DEFAULT_CHAT_FRAME:AddMessage(pretty_addon_name .. " /hsm macro - Toggle macro recognition.")
+    DEFAULT_CHAT_FRAME:AddMessage(pretty_addon_name .. " /hsm list - List recognized abilities.")
 end
 
-DEFAULT_CHAT_FRAME:AddMessage(pretty_addon_name .. " loaded. Use [ |cFFFFD100/hsm|r ] to toggle macro support or [ |cFFFFD100/hsm list|r ] to list abilities.")
+DEFAULT_CHAT_FRAME:AddMessage(pretty_addon_name .. " loaded. Type /hsm for help.")
