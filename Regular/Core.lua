@@ -7,6 +7,14 @@
     - We must lowercase the spell names for macro matching, because macros are CASE-INSENSITIVE!
 ]]
 
+local pretty_addon_name = "Hook: |cFFFFD100StartMelee|r:"
+
+local locale = GetLocale()
+if ( locale ~= "deDE" and locale ~= "frFR" and locale ~= "esES" and locale ~= "enUS" ) then
+    DEFAULT_CHAT_FRAME:AddMessage(pretty_addon_name .. " |cFFFF0000Warning:|r Unsupported locale: " .. locale)
+    return
+end
+
 local _, class = UnitClass("player")
 if ( class == "MAGE" or class == "PRIEST" or class == "WARLOCK" ) then return end
 
@@ -61,13 +69,11 @@ local spells_by_class           = {
 }
 
 local FALLBACK                  = "enUS"
-local locale                    = GetLocale()
 local class_spells_by_locale    = spells_by_class[class]
 local is_attack_spell           = {}
 local scanner                   = CreateFrame("GameTooltip", "HookStartMeleeTooltipScanner", nil, "GameTooltipTemplate")
 local tracker                   = CreateFrame("Frame")
 local is_attacking              = false
-local pretty_addon_name         = "Hook: |cFFFFD100StartMelee|r:"
 
 ---First run
 HookStartMelee_Config           = true
