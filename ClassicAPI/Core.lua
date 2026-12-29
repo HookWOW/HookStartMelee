@@ -1,4 +1,10 @@
 ---@diagnostic disable: undefined-global
+--[[
+    - Due to spells having IDs here, we must build spell ranks using GetSpellInfo().
+    - StartAttack() isnt a toggle, so no state handling needed.
+    - We still hook UseAction().
+    - We still lowercase the spell names for macro matching.
+]]
 
 local _, class = UnitClass("player")
 if ( class == "MAGE" or class == "PRIEST" or class == "WARLOCK" ) then return end
