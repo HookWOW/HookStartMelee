@@ -2,7 +2,7 @@
 
 Hook: StartMelee is a World of Warcraft 1.12.1 addon that starts auto-attack when you use a recognized melee ability.
 
-> **WARNING: Do not rename the addon folder to `HookStartMelee_ClassicAPI`.** ClassicAPI automatically reads the addon's TOC file; no special folder name is needed. If the downloaded folder ends in `-master` or a branch name, remove that suffix so the folder is named `HookStartMelee`.
+> **⚠️ Do not rename the addon folder to `HookStartMelee_ClassicAPI`.** ClassicAPI automatically reads the addon's TOC file.
 
 ## Features
 
