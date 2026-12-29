@@ -84,7 +84,7 @@ local pretty_addon_name         = "Hook: |cFFFFD100StartMelee|r:"
 ---First run
 HookStartMelee_Config 			= true
 
----Build name-keys with lowercase spell names for macro matching
+---Build name-keys for spell ranks and lowercase for macro matching
 for _, spell_id in ipairs(class_spells) do
     is_attack_spell[strlower(GetSpellInfo(spell_id))] = true
 end
