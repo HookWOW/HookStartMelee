@@ -1,4 +1,3 @@
----@diagnostic disable: undefined-global
 --[[
     - Due to spells having IDs here, we must build spell ranks using GetSpellInfo().
     - StartAttack() isnt a toggle, so no state handling needed.
@@ -10,8 +9,6 @@ local _, class = UnitClass("player")
 if ( class == "MAGE" or class == "PRIEST" or class == "WARLOCK" ) then return end
 
 local pairs                     = pairs
-local strlower                  = strlower
-local strfind                   = strfind
 
 local GetMacroInfo              = GetMacroInfo
 
@@ -83,25 +80,25 @@ local spells_by_class           = {
     },
 }
 
+local pretty_addon_name         = "Hook: |cFFFFD100StartMelee|r:"
 local class_spells              = spells_by_class[class]
 local is_attack_spell           = {}
-local pretty_addon_name         = "Hook: |cFFFFD100StartMelee|r:"
 
 ---First run
 HookStartMelee_Config 			= true
 
 ---Build name-keys for spell ranks and lowercase for macro matching
 for _, spell_id in ipairs(class_spells) do
-    is_attack_spell[strlower(GetSpellInfo(spell_id))] = true
+    is_attack_spell[GetSpellInfo(spell_id):lower()] = true
 end
 
 ---Check whether macros text contains an attack spell
 local function is_attack_macro(macro_slot)
     local _, _, body = GetMacroInfo(macro_slot)
-    body = strlower(body)
+    body = body:lower()
 
     for spell_name in pairs(is_attack_spell) do
-        if strfind(body, spell_name, 1, true) then
+        if body:find(spell_name, 1, true) then
             return true
         end
     end
@@ -110,7 +107,7 @@ end
 ---Hook
 hooksecurefunc("UseAction", function(action_slot)
     local action_type, action_id = GetActionInfo(action_slot)
-    if action_type == "spell" and is_attack_spell[strlower(GetSpellInfo(action_id))] then
+    if action_type == "spell" and is_attack_spell[GetSpellInfo(action_id):lower()] then
         StartAttack()
     elseif action_type == "macro" and HookStartMelee_Config and is_attack_macro(action_id) then
         StartAttack()
@@ -121,14 +118,14 @@ end)
 SLASH_HOOKSTARTMELEE1 = "/hsm"
 ---@diagnostic disable-next-line: duplicate-set-field
 SlashCmdList["HOOKSTARTMELEE"] = function(message)
-    if strlower(message) == "list" then
+    if message:lower() == "list" then
         local spell_names = {}
         for index, spell_id in ipairs(class_spells) do
             spell_names[index] = GetSpellInfo(spell_id)
         end
         print(pretty_addon_name .. " Supported abilities: " .. table.concat(spell_names, ", "))
         return
-    elseif strlower(message) == "macro" then
+    elseif message:lower() == "macro" then
         HookStartMelee_Config = not HookStartMelee_Config
         local state = HookStartMelee_Config and "|cFF00FF00ON|r" or "|cFFFF0000OFF|r"
         print(pretty_addon_name .. " Macro support: " .. state)

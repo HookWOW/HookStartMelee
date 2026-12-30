@@ -26,14 +26,6 @@ So you dont have to write /startattack into all macros or do some vanilla workar
 `Sinister Strike`, `Backstab`, `Eviscerate`, `Hemorrhage`, `Kick`, `Ghostly Strike`
 `Riposte`, `Rupture`, `Kidney Shot`, `Expose Armor`, `Feint`
 
-### Paladin
-
-`Judgement`, `Hammer of Justice`
-
-### Shaman
-
-`Stormstrike`, `Earth Shock`, `Flame Shock`, `Frost Shock`
-
 ### Druid
 
 `Claw`, `Rake`, `Shred`, `Maul`, `Swipe`
@@ -42,6 +34,14 @@ So you dont have to write /startattack into all macros or do some vanilla workar
 ### Hunter
 
 `Raptor Strike`, `Mongoose Bite`, `Wing Clip`, `Counterattack`
+
+### Shaman
+
+`Stormstrike`, `Earth Shock`, `Flame Shock`, `Frost Shock`
+
+### Paladin
+
+`Judgement`, `Hammer of Justice`
 
 ## Language support
 

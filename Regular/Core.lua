@@ -1,4 +1,3 @@
----@diagnostic disable: undefined-global
 --[[
     - Differences to modern WoW API:
     - GetActionInfo() is missing -> read the spell name from tooltip (needs localizations).
@@ -29,7 +28,7 @@ local GetActionText             = GetActionText
 local GetMacroIndexByName       = GetMacroIndexByName
 
 local spells_by_class           = {
-    ---Untested AI generated localizations as of 29/12/2026 (Claude Sonnet 5.5)
+    ---Untested AI generated localizations as of 29/12/2026
     WARRIOR = {
         enUS = { "Heroic Strike", "Cleave", "Rend", "Hamstring", "Sunder Armor", "Mortal Strike", "Bloodthirst", "Whirlwind", "Execute", "Overpower", "Revenge", "Slam", "Shield Slam", "Shield Bash", "Pummel", "Thunder Clap", "Mocking Blow", "Disarm", "Concussion Blow", "Taunt", "Charge", "Intercept" },
         deDE = { "Heldenhafter Stoß", "Spalten", "Verwunden", "Kniesehne", "Rüstung zerreißen", "Tödlicher Stoß", "Blutdurst", "Wirbelwind", "Hinrichten", "Überwältigen", "Rache", "Zerschmettern", "Schildschlag", "Schildhieb", "Zuschlagen", "Donnerknall", "Spöttischer Schlag", "Entwaffnen", "Erschütternder Schlag", "Spott", "Sturmangriff", "Abfangen" },
@@ -68,18 +67,19 @@ local spells_by_class           = {
     },
 }
 
-local FALLBACK                  = "enUS"
-local class_spells_by_locale    = spells_by_class[class]
+local FALLBACK_LOCALE           = "enUS"
+
 local is_attack_spell           = {}
-local scanner                   = CreateFrame("GameTooltip", "HookStartMeleeTooltipScanner", nil, "GameTooltipTemplate")
+local class_spells_by_locale    = spells_by_class[class]
 local tracker                   = CreateFrame("Frame")
+local scanner                   = CreateFrame("GameTooltip", "HookStartMeleeTooltipScanner", nil, "GameTooltipTemplate")
 local is_attacking              = false
 
 ---First run
 HookStartMelee_Config           = true
 
 ---Build name-keys with lowercase spell names for macro matching
-for _, name in ipairs(class_spells_by_locale[locale] or class_spells_by_locale[FALLBACK]) do
+for _, name in ipairs(class_spells_by_locale[locale] or class_spells_by_locale[FALLBACK_LOCALE]) do
     is_attack_spell[name] = strlower(name)
 end
 
@@ -104,19 +104,19 @@ local function is_attack_action(action_slot)
 
     scanner:SetOwner(WorldFrame, "ANCHOR_NONE")
     scanner:SetAction(action_slot)
+    ---@diagnostic disable-next-line: undefined-global
     return is_attack_spell[HookStartMeleeTooltipScannerTextLeft1:GetText()] ~= nil
 end
 
 ---Hook UseAction
-local original_use_action = UseAction
-local function use_action(action_slot, check_cursor, on_self)
-    original_use_action(action_slot, check_cursor, on_self)
+local original_UseAction = UseAction
+function UseAction(action_slot, check_cursor, on_self)
+    original_UseAction(action_slot, check_cursor, on_self)
 
     if not is_attacking and is_attack_action(action_slot) then
         AttackTarget()
     end
 end
-UseAction = use_action
 
 ---Track combat state
 tracker:RegisterEvent("PLAYER_ENTER_COMBAT")
@@ -130,7 +130,7 @@ SLASH_HOOKSTARTMELEE1 = "/hsm"
 ---@diagnostic disable-next-line: duplicate-set-field
 SlashCmdList["HOOKSTARTMELEE"] = function(message)
     if strlower(message) == "list" then
-        local available_spells = class_spells_by_locale[locale] or class_spells_by_locale[FALLBACK]
+        local available_spells = class_spells_by_locale[locale] or class_spells_by_locale[FALLBACK_LOCALE]
         DEFAULT_CHAT_FRAME:AddMessage(pretty_addon_name .. " Supported abilities: " .. table.concat(available_spells, ", "))
         return
     elseif strlower(message) == "macro" then
