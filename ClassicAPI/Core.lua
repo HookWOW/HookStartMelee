@@ -13,6 +13,7 @@ local pairs                     = pairs
 local GetMacroInfo              = GetMacroInfo
 
 local spells_by_class           = {
+    ---rank 1 IDs
     WARRIOR = {
         78,    ---Heroic Strike
         845,   ---Cleave
