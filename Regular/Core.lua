@@ -75,15 +75,15 @@ local tracker                   = CreateFrame("Frame")
 local scanner                   = CreateFrame("GameTooltip", "HookStartMeleeTooltipScanner", nil, "GameTooltipTemplate")
 local is_attacking              = false
 
----First run
+---Enable macro support by default
 HookStartMelee_Config           = true
 
----Build name-keys with lowercase spell names for macro matching
+---Map original spell names to lowercase values for tooltip and macro matching
 for _, name in ipairs(class_spells_by_locale[locale] or class_spells_by_locale[FALLBACK_LOCALE]) do
     is_attack_spell[name] = strlower(name)
 end
 
----Check whether macros text contains an attack spell
+---Check whether macro text contains an attack spell
 local function is_attack_macro(macro_name)
     local _, _, body = GetMacroInfo(GetMacroIndexByName(macro_name))
     body = strlower(body)
