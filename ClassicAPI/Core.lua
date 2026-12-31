@@ -1,8 +1,8 @@
 --[[
-    - Due to spells having IDs here, we must build spell ranks using GetSpellInfo().
+    - Spell IDs are resolved through GetSpellInfo() to build lowercase names shared by all ranks.
     - StartAttack() isnt a toggle, so no state handling needed.
     - We still hook UseAction().
-    - We still lowercase the spell names for macro matching.
+    - We lowercase spell names for action and macro matching.
 ]]
 
 local _, class = UnitClass("player")
@@ -84,15 +84,15 @@ local pretty_addon_name         = "Hook: |cFFFFD100StartMelee|r:"
 local class_spells              = spells_by_class[class]
 local is_attack_spell           = {}
 
----First run
+---Enable macro support by default
 HookStartMelee_Config 			= true
 
----Build name-keys for spell ranks and lowercase for macro matching
+---Build lowercase spell-name keys so all ranks share the same lookup entry
 for _, spell_id in ipairs(class_spells) do
     is_attack_spell[GetSpellInfo(spell_id):lower()] = true
 end
 
----Check whether macros text contains an attack spell
+---Check whether macro text contains an attack spell
 local function is_attack_macro(macro_slot)
     local _, _, body = GetMacroInfo(macro_slot)
     body = body:lower()
