@@ -1,7 +1,7 @@
 # Hook: StartMelee
 
 Hook: StartMelee is a World of Warcraft 1.12.1 addon that starts auto-attack when you use a recognized melee ability.
-So you dont have to write /startattack into all macros or do some vanilla workarounds.
+So you don't have to write /startattack into all macros or use vanilla workarounds.
 
 > **⚠️ Do not rename the addon folder to `HookStartMelee_ClassicAPI`.** ClassicAPI automatically reads the addon's TOC file.
 
@@ -42,10 +42,6 @@ So you dont have to write /startattack into all macros or do some vanilla workar
 ### Paladin
 
 `Judgement`, `Hammer of Justice`
-
-## Language support
-
-To use the addon with other client languages, install the [ClassicAPI DLL](https://github.com/brues-code/ClassicAPI) and use the ClassicAPI version of the addon. It identifies spells by ID rather than relying on this addon's translated spell-name lists.
 
 ## Usage
 
